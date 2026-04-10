@@ -1,0 +1,62 @@
+% -------- 1. Children of a Person --------
+?- parent(john, X).
+X = mary ;
+X = paul.
+
+% -------- 2. Mother Relationship --------
+?- mother(mary, X).
+X = susan ;
+X = mike.
+
+% -------- 3. Father Relationship --------
+?- father(john, X).
+X = mary ;
+X = paul.
+
+% -------- 4. Sibling Relationship --------
+?- sibling(mary, paul).
+true.
+
+% -------- 5. Sibling Edge Case --------
+?- sibling(mary, mary).
+false.
+
+% -------- 6. Grandparent Relationship --------
+?- grandparent(john, susan).
+true.
+
+% -------- 7. Cousin Relationship --------
+?- cousin(susan, anna).
+true.
+
+% -------- 8. Descendant (Direct) --------
+?- descendant(john, mary).
+true.
+
+% -------- 9. Descendant (Recursive / Multi-level) --------
+?- descendant(john, anna).
+true.
+
+% -------- 10. Descendant (Deep Recursion) --------
+?- descendant(linda, susan).
+true.
+
+% -------- 11. Ancestor Relationship --------
+?- ancestor(linda, anna).
+true.
+
+% -------- 12. Child Relationship --------
+?- child(susan, mary).
+true.
+
+% -------- 13. Multiple Solutions --------
+?- sibling(susan, X).
+X = mike.
+
+% -------- 14. Negative Case --------
+?- cousin(mary, anna).
+false.
+
+% -------- 15. Another Negative Case --------
+?- parent(susan, john).
+false.
